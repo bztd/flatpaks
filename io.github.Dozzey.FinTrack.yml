@@ -1,0 +1,28 @@
+app-id: io.github.Dozzey.FinTrack
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+command: FinTrack
+finish-args:
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --share=ipc
+  
+modules:
+  - name: FinTrack
+    buildsystem: simple
+    build-commands:
+      - chmod +x FinTrack-*.AppImage
+      - ./DuckStation-*.AppImage --appimage-extract
+      - mv squashfs-root ${FLATPAK_DEST}
+      - mkdir -p /app/bin ${FLATPAK_DEST}/share/icons/hicolor/512x512/apps ${FLATPAK_DEST}/share/applications
+      - ln -s ${FLATPAK_DEST}/squashfs-root/AppRun /app/bin/duckstation-qt
+      - cp ${FLATPAK_DEST}/squashfs-root/org.duckstation.DuckStation.png
+        ${FLATPAK_DEST}/share/icons/hicolor/512x512/apps/org.duckstation.DuckStation.png
+      - cp ${FLATPAK_DEST}/squashfs-root/org.duckstation.DuckStation.desktop ${FLATPAK_DEST}/share/applications/org.duckstation.DuckStation.desktop
+      - install -Dm644 org.duckstation.DuckStation.metainfo.xml ${FLATPAK_DEST}/share/metainfo/org.duckstation.DuckStation.metainfo.xml
+    sources:
+      - type: file
+        url: https://github.com/Dozzeyy/FinTrack/releases/download/v1.0.29/FinTrack-1.0.1-x86_64.AppImage
+        sha256: 8280cd2be216a4cdd587837c0efea7c18bcc25fe16473b66c6e932af4ca7f95d
+        only-arches: [x86_64]
