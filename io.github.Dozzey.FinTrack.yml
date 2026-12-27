@@ -20,6 +20,6 @@ modules:
       - mv squashfs-root/FinTrack.desktop /app/share/applications/io.github.Dozzey.FinTrack.desktop
     sources:
       - type: file
-        url: https://github.com/Dozzeyy/FinTrack/releases/download/v1.0.29/FinTrack-1.0.1-x86_64.AppImage
-        sha256: 8280cd2be216a4cdd587837c0efea7c18bcc25fe16473b66c6e932af4ca7f95d
+        url: https://github.com/Dozzeyy/FinTrack/releases/download/v1.0.23/FinTrack-1.0.1-x86_64.AppImage
+        sha256: 858cba16335591ec3d3047170496d7bd8b2d20f4f56d070e8cd5f898a7c1617a
         only-arches: [x86_64]
