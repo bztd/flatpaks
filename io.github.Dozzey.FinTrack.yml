@@ -14,7 +14,8 @@ modules:
     build-commands:
       - chmod +x FinTrack-*.AppImage
       - ./FinTrack-*.AppImage --appimage-extract
-      - mv usr/* /app/
+      - ls -la
+      - mv squashfs-root/usr/* /app/
       - mkdir -p /app/share/applications
       - mv squashfs-root/FinTrack.desktop /app/share/applications/io.github.Dozzey.FinTrack.desktop
     sources:
