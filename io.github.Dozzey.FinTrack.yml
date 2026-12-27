@@ -20,5 +20,5 @@ modules:
     sources:
       - type: file
         url: https://github.com/Dozzeyy/FinTrack/releases/download/v1.0.30/FinTrack-1.0.5-x86_64.AppImage
-        sha256: 97d690f499c186fd722236ef4b208fca76605c1c48ffb729816fc9f7d01ba7c3
+        sha256: 7a4a572d3bd3d7be7b55e98a8993753bd61e3f513290b7124412248b48776b64
         only-arches: [x86_64]
